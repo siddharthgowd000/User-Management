@@ -1,0 +1,175 @@
+{"level":"info","message":"Connected to SQLite database","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Table 2 created successfully","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Table 1 created successfully","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Sample managers inserted successfully","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Database initialized successfully","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Database initialized successfully","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Server is running on port 3000","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"Health check: http://localhost:3000/health","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"API Base URL: http://localhost:3000/api","service":"user-management-system","timestamp":"2025-08-27 01:17:38"}
+{"level":"info","message":"GET /health - ::1","service":"user-management-system","timestamp":"2025-08-27 01:17:44"}
+{"level":"info","message":"GET /health - ::1","service":"user-management-system","timestamp":"2025-08-27 01:17:52"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:35"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:18:35"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:18:35"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"John Doe","manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57","mob_num":"+911234567890","pan_num":"ABCDE1234F"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully: 82469c78-6dab-49e4-935b-c3a30ffaebd4","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"82469c78-6dab-49e4-935b-c3a30ffaebd4"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"user_id":"82469c78-6dab-49e4-935b-c3a30ffaebd4"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Retrieved 1 users","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/update_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"update_data":{"full_name":"Jane Doe Updated","mob_num":"0987654321"},"user_ids":["82469c78-6dab-49e4-935b-c3a30ffaebd4"]},"level":"info","message":"Update user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Updated 1 users, 0 errors","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"errors":0,"level":"info","message":"Users update completed:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","updated":1}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"User One","manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57","mob_num":"1111111111","pan_num":"AAAAA1111A"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully: 173911f2-39db-47ee-930b-0cdd815aefff","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"173911f2-39db-47ee-930b-0cdd815aefff"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"User Two","manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57","mob_num":"2222222222","pan_num":"BBBBB2222B"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully: ed6f2429-3a2d-44f2-aed6-03bf15a72b66","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User created successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"ed6f2429-3a2d-44f2-aed6-03bf15a72b66"}
+{"level":"info","message":"POST /api/update_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"update_data":{"full_name":"Bulk Updated User"},"user_ids":["173911f2-39db-47ee-930b-0cdd815aefff","ed6f2429-3a2d-44f2-aed6-03bf15a72b66"]},"level":"info","message":"Update user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"Updated 2 users, 0 errors","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"errors":0,"level":"info","message":"Users update completed:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","updated":2}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"user_id":"173911f2-39db-47ee-930b-0cdd815aefff"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully: 173911f2-39db-47ee-930b-0cdd815aefff","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"173911f2-39db-47ee-930b-0cdd815aefff"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"user_id":"ed6f2429-3a2d-44f2-aed6-03bf15a72b66"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully: ed6f2429-3a2d-44f2-aed6-03bf15a72b66","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"ed6f2429-3a2d-44f2-aed6-03bf15a72b66"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"Test User","manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57","mob_num":"123","pan_num":"ABCDE1234F"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"0":"Mobile number must be a valid 10-digit number","level":"warn","message":"Create user validation failed:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"Test User","manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57","mob_num":"1234567890","pan_num":"INVALID"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"0":"PAN number must be in the format ABCDE1234F (5 letters + 4 digits + 1 letter)","level":"warn","message":"Create user validation failed:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"full_name":"Test User"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"0":"mob_num is required","1":"pan_num is required","2":"manager_id is required","level":"warn","message":"Create user validation failed:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"body":{"user_id":"82469c78-6dab-49e4-935b-c3a30ffaebd4"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully: 82469c78-6dab-49e4-935b-c3a30ffaebd4","service":"user-management-system","timestamp":"2025-08-27 01:18:36"}
+{"level":"info","message":"User deleted successfully:","service":"user-management-system","timestamp":"2025-08-27 01:18:36","user_id":"82469c78-6dab-49e4-935b-c3a30ffaebd4"}
+{"level":"info","message":"GET /favicon.ico - ::1","service":"user-management-system","timestamp":"2025-08-27 01:19:16"}
+{"level":"warn","message":"Route not found: GET /favicon.ico","service":"user-management-system","timestamp":"2025-08-27 01:19:16"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:20:21"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:20:21"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:20:21"}
+{"level":"info","message":"POST /api/create_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:20:51"}
+{"body":{"full_name":"Siddhu","manager_id":"382746287","mob_num":"+91 7981418232","pan_num":"ABCDE456"},"level":"info","message":"Create user request received:","service":"user-management-system","timestamp":"2025-08-27 01:20:51"}
+{"0":"PAN number must be in the format ABCDE1234F (5 letters + 4 digits + 1 letter)","1":"Manager ID must be a valid UUID v4 format","level":"warn","message":"Create user validation failed:","service":"user-management-system","timestamp":"2025-08-27 01:20:51"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:20:58"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:20:58"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:20:58"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:10"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:21:10"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:21:10"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:21:10"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:12"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:21:12"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:21:12"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:21:12"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:30"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:21:30"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:21:30"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:33"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:21:33"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:21:33"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:52"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:21:52"}
+{"level":"error","message":"Error deleting user: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:52"}
+{"level":"error","message":"Error in delete user endpoint: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:52"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:57"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:21:57"}
+{"level":"error","message":"Error deleting user: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:57"}
+{"level":"error","message":"Error in delete user endpoint: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:57"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:21:58"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:21:58"}
+{"level":"error","message":"Error deleting user: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:58"}
+{"level":"error","message":"Error in delete user endpoint: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:21:58"}
+{"level":"info","message":"POST /api/delete_user - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:02"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Delete user request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:02"}
+{"level":"error","message":"Error deleting user: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:22:02"}
+{"level":"error","message":"Error in delete user endpoint: User not found","service":"user-management-system","stack":"Error: User not found\n    at Object.deleteUser (D:\\user management\\services\\userService.js:160:13)\n    at async D:\\user management\\routes\\userRoutes.js:129:20","timestamp":"2025-08-27 01:22:02"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:05"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:05"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:05"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:09"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:15"}
+{"body":{},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:15"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:15"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:15"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:20"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:21"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"body":{"mob_num":"+91 7981418232"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:22"}
+{"level":"info","message":"POST /api/get_users - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:46"}
+{"body":{"manager_id":"6d01beba-255b-43ef-ae00-d3a2b6a45f57"},"level":"info","message":"Get users request received:","service":"user-management-system","timestamp":"2025-08-27 01:22:46"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:46"}
+{"level":"info","message":"Retrieved 0 users","service":"user-management-system","timestamp":"2025-08-27 01:22:46"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:52"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:52"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:52"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:53"}
+{"level":"info","message":"GET /api/managers - ::1","service":"user-management-system","timestamp":"2025-08-27 01:22:54"}
+{"level":"info","message":"Get managers request received","service":"user-management-system","timestamp":"2025-08-27 01:22:54"}
+{"level":"info","message":"Retrieved 3 active managers","service":"user-management-system","timestamp":"2025-08-27 01:22:54"}

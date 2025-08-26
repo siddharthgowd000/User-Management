@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System - API Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .endpoint-section {
+            margin-bottom: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .endpoint-header:hover {
+            background: #e9ecef;
+        }
+
+        .endpoint-header h3 {
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .endpoint-header .method {
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .endpoint-body {
+            padding: 20px;
+            display: none;
+        }
+
+        .endpoint-body.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .response.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .response.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .response.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-indicator.success {
+            background: #28a745;
+        }
+
+        .status-indicator.error {
+            background: #dc3545;
+        }
+
+        .status-indicator.info {
+            background: #17a2b8;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .utility-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .utility-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .manager-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .manager-item {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #dee2e6;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .manager-item:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .manager-item.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Management System</h1>
+            <p>API Testing Interface</p>
+        </div>
+
+        <div class="content">
+            <!-- Utility Section -->
+            <div class="utility-section">
+                <h3>📋 Available Managers</h3>
+                <button class="btn" onclick="loadManagers()">Load Managers</button>
+                <div class="manager-list" id="managerList"></div>
+            </div>
+
+            <!-- Create User -->
+            <div class="endpoint-section">
+                <div class="endpoint-header" onclick="toggleSection('createUser')">
+                    <h3>➕ Create User</h3>
+                    <span class="method">POST</span>
+                </div>
+                <div class="endpoint-body" id="createUser">
+                    <form id="createUserForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="full_name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="mobileNumber">Mobile Number *</label>
+                            <input type="text" id="mobileNumber" name="mob_num" required placeholder="+911234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="panNumber">PAN Number *</label>
+                            <input type="text" id="panNumber" name="pan_num" required placeholder="ABCDE1234F">
+                        </div>
+                        <div class="form-group">
+                            <label for="managerId">Manager ID *</label>
+                            <input type="text" id="managerId" name="manager_id" required placeholder="uuid-v4">
+                        </div>
+                        <button type="submit" class="btn">Create User</button>
+                    </form>
+                    <div class="loading" id="createUserLoading">
+                        <div class="spinner"></div>
+                        <p>Creating user...</p>
+                    </div>
+                    <div class="response" id="createUserResponse"></div>
+                </div>
+            </div>
+
+            <!-- Get Users -->
+            <div class="endpoint-section">
+                <div class="endpoint-header" onclick="toggleSection('getUsers')">
+                    <h3>👥 Get Users</h3>
+                    <span class="method">POST</span>
+                </div>
+                <div class="endpoint-body" id="getUsers">
+                    <form id="getUsersForm">
+                        <div class="form-group">
+                            <label for="getUserId">User ID (Optional)</label>
+                            <input type="text" id="getUserId" name="user_id" placeholder="uuid-v4">
+                        </div>
+                        <div class="form-group">
+                            <label for="getUserMobile">Mobile Number (Optional)</label>
+                            <input type="text" id="getUserMobile" name="mob_num" placeholder="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="getUserManager">Manager ID (Optional)</label>
+                            <input type="text" id="getUserManager" name="manager_id" placeholder="uuid-v4">
+                        </div>
+                        <button type="submit" class="btn">Get Users</button>
+                    </form>
+                    <div class="loading" id="getUsersLoading">
+                        <div class="spinner"></div>
+                        <p>Fetching users...</p>
+                    </div>
+                    <div class="response" id="getUsersResponse"></div>
+                </div>
+            </div>
+
+            <!-- Update User -->
+            <div class="endpoint-section">
+                <div class="endpoint-header" onclick="toggleSection('updateUser')">
+                    <h3>✏️ Update User</h3>
+                    <span class="method">POST</span>
+                </div>
+                <div class="endpoint-body" id="updateUser">
+                    <form id="updateUserForm">
+                        <div class="form-group">
+                            <label for="updateUserIds">User IDs * (JSON array)</label>
+                            <textarea id="updateUserIds" name="user_ids" required placeholder='["uuid-v4", "uuid-v4"]' rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateData">Update Data * (JSON object)</label>
+                            <textarea id="updateData" name="update_data" required placeholder='{"full_name": "Jane Doe", "mob_num": "0987654321"}' rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Update Users</button>
+                    </form>
+                    <div class="loading" id="updateUserLoading">
+                        <div class="spinner"></div>
+                        <p>Updating users...</p>
+                    </div>
+                    <div class="response" id="updateUserResponse"></div>
+                </div>
+            </div>
+
+            <!-- Delete User -->
+            <div class="endpoint-section">
+                <div class="endpoint-header" onclick="toggleSection('deleteUser')">
+                    <h3>🗑️ Delete User</h3>
+                    <span class="method">POST</span>
+                </div>
+                <div class="endpoint-body" id="deleteUser">
+                    <form id="deleteUserForm">
+                        <div class="form-group">
+                            <label for="deleteUserId">User ID (Optional)</label>
+                            <input type="text" id="deleteUserId" name="user_id" placeholder="uuid-v4">
+                        </div>
+                        <div class="form-group">
+                            <label for="deleteUserMobile">Mobile Number (Optional)</label>
+                            <input type="text" id="deleteUserMobile" name="mob_num" placeholder="1234567890">
+                        </div>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">* At least one of User ID or Mobile Number is required</p>
+                        <button type="submit" class="btn">Delete User</button>
+                    </form>
+                    <div class="loading" id="deleteUserLoading">
+                        <div class="spinner"></div>
+                        <p>Deleting user...</p>
+                    </div>
+                    <div class="response" id="deleteUserResponse"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let managers = [];
+
+        // Toggle endpoint sections
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.toggle('active');
+        }
+
+        // Load managers
+        async function loadManagers() {
+            try {
+                const response = await fetch(`${API_BASE}/managers`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    managers = data.data.managers;
+                    displayManagers();
+                    showResponse('managerList', data, 'info');
+                } else {
+                    showResponse('managerList', data, 'error');
+                }
+            } catch (error) {
+                showResponse('managerList', { error: error.message }, 'error');
+            }
+        }
+
+        // Display managers
+        function displayManagers() {
+            const managerList = document.getElementById('managerList');
+            managerList.innerHTML = '';
+            
+            managers.forEach(manager => {
+                const managerItem = document.createElement('div');
+                managerItem.className = 'manager-item';
+                managerItem.textContent = manager.manager_id.substring(0, 8) + '...';
+                managerItem.title = manager.manager_id;
+                managerItem.onclick = () => selectManager(manager.manager_id);
+                managerList.appendChild(managerItem);
+            });
+        }
+
+        // Select manager
+        function selectManager(managerId) {
+            // Remove previous selection
+            document.querySelectorAll('.manager-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selection to clicked item
+            event.target.classList.add('selected');
+            
+            // Fill manager ID fields
+            document.getElementById('managerId').value = managerId;
+            document.getElementById('getUserManager').value = managerId;
+        }
+
+        // Show response
+        function showResponse(elementId, data, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = JSON.stringify(data, null, 2);
+            element.className = `response ${type}`;
+        }
+
+        // Hide loading
+        function hideLoading(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        // Show loading
+        function showLoading(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+
+        // Create User Form
+        document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            showLoading('createUserLoading');
+            hideLoading('createUserResponse');
+            
+            try {
+                const response = await fetch(`${API_BASE}/create_user`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                showResponse('createUserResponse', result, result.success ? 'success' : 'error');
+            } catch (error) {
+                showResponse('createUserResponse', { error: error.message }, 'error');
+            } finally {
+                hideLoading('createUserLoading');
+            }
+        });
+
+        // Get Users Form
+        document.getElementById('getUsersForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Remove empty fields
+            Object.keys(data).forEach(key => {
+                if (!data[key]) delete data[key];
+            });
+            
+            showLoading('getUsersLoading');
+            hideLoading('getUsersResponse');
+            
+            try {
+                const response = await fetch(`${API_BASE}/get_users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                showResponse('getUsersResponse', result, result.success ? 'success' : 'error');
+            } catch (error) {
+                showResponse('getUsersResponse', { error: error.message }, 'error');
+            } finally {
+                hideLoading('getUsersLoading');
+            }
+        });
+
+        // Update User Form
+        document.getElementById('updateUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userIds = JSON.parse(formData.get('user_ids'));
+            const updateData = JSON.parse(formData.get('update_data'));
+            
+            const data = {
+                user_ids: userIds,
+                update_data: updateData
+            };
+            
+            showLoading('updateUserLoading');
+            hideLoading('updateUserResponse');
+            
+            try {
+                const response = await fetch(`${API_BASE}/update_user`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                showResponse('updateUserResponse', result, result.success ? 'success' : 'error');
+            } catch (error) {
+                showResponse('updateUserResponse', { error: error.message }, 'error');
+            } finally {
+                hideLoading('updateUserLoading');
+            }
+        });
+
+        // Delete User Form
+        document.getElementById('deleteUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Remove empty fields
+            Object.keys(data).forEach(key => {
+                if (!data[key]) delete data[key];
+            });
+            
+            if (!data.user_id && !data.mob_num) {
+                showResponse('deleteUserResponse', { error: 'Either user_id or mob_num is required' }, 'error');
+                return;
+            }
+            
+            showLoading('deleteUserLoading');
+            hideLoading('deleteUserResponse');
+            
+            try {
+                const response = await fetch(`${API_BASE}/delete_user`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                showResponse('deleteUserResponse', result, result.success ? 'success' : 'error');
+            } catch (error) {
+                showResponse('deleteUserResponse', { error: error.message }, 'error');
+            } finally {
+                hideLoading('deleteUserLoading');
+            }
+        });
+
+        // Load managers on page load
+        window.addEventListener('load', loadManagers);
+    </script>
+</body>
+</html>
